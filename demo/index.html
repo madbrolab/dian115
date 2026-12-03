@@ -1,19 +1,34 @@
 <!doctype html>
-<html lang="zh-CN" class="dark" data-theme="dark" style="color-scheme: dark; background: #141416">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      ;(function () {
+        var mode = 'dark'
+        try {
+          if (localStorage.getItem('dian115-demo-theme-revision') === '20261021' && localStorage.getItem('dian115-theme') === 'light') mode = 'light'
+        } catch (_) {}
+        var root = document.documentElement
+        root.dataset.theme = mode
+        root.classList.add(mode)
+        root.style.colorScheme = mode
+        root.style.setProperty('--app-bg', mode === 'light' ? '#f2f3f5' : '#111216')
+        root.style.background = 'var(--app-bg)'
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="./brand/dian115-app-icon.svg" />
     <title>DIAN115 演示</title>
-    <script type="module" crossorigin src="./assets/index-DswDcq9C.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BdhT5ooY.js">
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CmsKOCeN.js">
-    <link rel="modulepreload" crossorigin href="./assets/index-DE4nqml5.js">
+    <script type="module" crossorigin src="./assets/index-DEmwVq7A.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-CyE_xUAo.js">
+    <link rel="modulepreload" crossorigin href="./assets/motion-feedback-Bgqeoxxi.js">
     <link rel="modulepreload" crossorigin href="./assets/music-metadata-Bb33AvJl.js">
     <link rel="modulepreload" crossorigin href="./assets/types-C8IM2eoe.js">
-    <link rel="modulepreload" crossorigin href="./assets/transport-DvtgjyTD.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Bg4Sl0IO.css">
+    <link rel="modulepreload" crossorigin href="./assets/transport-DYjeMzIk.js">
+    <link rel="stylesheet" crossorigin href="./assets/motion-feedback-B9coTiUs.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DRNNqsb6.css">
     <link rel="stylesheet" crossorigin href="./assets/touch-input-DPgF2i-2.css">
   </head>
   <body class="demo-mode">

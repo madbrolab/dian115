@@ -1,0 +1,1 @@
+const e={"telegram.bot":{name:"Telegram 机器人",hint:"以机器人身份收发消息、读取会话"},wecom:{name:"企业微信",hint:"以企业微信应用收发消息"},"telegram.account":{name:"Telegram 账号",hint:"以你的账号读取会话和消息、发送消息"},browser:{name:"浏览器控制",hint:"打开网页、执行页面脚本、读写独立登录状态"},"network.tcp":{name:"网络端口",hint:"连接网络端口或开放监听端口"}};export{e as p};

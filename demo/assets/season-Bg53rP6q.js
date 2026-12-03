@@ -1,0 +1,1 @@
+function u(e,r=1){if(e==null)return r;const n=Number(e);return Number.isFinite(n)?Math.trunc(n):r}function t(e,r=1){const n=u(e,r);return n===0?"S00 特别篇":`第 ${n} 季`}function o(e){return e.season_number>0||e.season_number===0&&Number(e.episode_count)>0}export{t as f,o as i};

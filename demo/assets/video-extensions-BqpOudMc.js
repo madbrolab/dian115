@@ -1,0 +1,1 @@
+const E=["mp4","mkv","avi","mov","wmv","flv","rmvb","iso","m4v","mpg","mpeg","3gp","ts","webm","rm"],s=E.map(O=>`.${O}`),_=E.map(O=>({label:`.${O}`,value:O})),m=E.map(O=>O.toUpperCase()),a=[...m,"M2TS"],I=a.map(O=>({label:O,value:O}));export{s as V,I as a,m as b,_ as c};

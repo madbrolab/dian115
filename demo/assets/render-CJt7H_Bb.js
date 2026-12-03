@@ -1,0 +1,1 @@
+import{n as t}from"./runtime-core.esm-bundler-zLWekKGG.js";const n=new WeakSet;function o(e){n.add(e)}function u(e){return!n.has(e)}function i(e,...r){return typeof e=="function"?e(...r):typeof e=="string"?t(e):typeof e=="number"?t(String(e)):null}export{u as e,o as m,i as r};

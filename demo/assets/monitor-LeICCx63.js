@@ -1,0 +1,1 @@
+import{z as n}from"./router-BZ2bxJfk.js";async function i(){const{data:t}=await n.get("/api/monitor/config");return t}async function s(t){const{data:a}=await n.put("/api/monitor/mode",t);return a}async function r(t){const{data:a}=await n.put("/api/monitor/cd2-events",{enabled:t});return a}export{r as a,i as g,s};

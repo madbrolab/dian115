@@ -1,0 +1,1 @@
+function c(n){if(typeof n!="string"||!n.startsWith("/")||n.includes("\0"))return null;const s=n.lastIndexOf("/"),t=n.slice(s+1);return!t||t==="."||t===".."?null:{path:n,directory:n.slice(0,s)||"/",name:t}}function l(n,s,t,o){const i=`${s==="/"?"":s}/${t}`,e=n.findIndex(r=>r.path===i);return e<0?null:{path:i,page:Math.floor(e/o)+1}}export{l,c as p};

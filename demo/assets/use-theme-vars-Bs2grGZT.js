@@ -1,0 +1,1 @@
+import{v as m,d as i}from"./light-DKVm3JJi.js";import{v as t,i as d}from"./runtime-core.esm-bundler-zLWekKGG.js";function u(){const o=t(m,null);return d(()=>{if(o===null)return i;const{mergedThemeRef:{value:r},mergedThemeOverridesRef:{value:e}}=o,n=r?.common||i;return e?.common?Object.assign({},n,e.common):n})}export{u};

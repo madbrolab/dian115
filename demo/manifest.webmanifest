@@ -11,12 +11,12 @@
   "lang": "zh-CN",
   "dir": "ltr",
   "categories": ["entertainment", "multimedia", "utilities"],
-  "theme_color": "#1a1c2e",
-  "background_color": "#1a1c2e",
+  "theme_color": "#111216",
+  "background_color": "#111216",
   "icons": [
     {
       "src": "logo.png",
-      "sizes": "192x192 512x512",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },

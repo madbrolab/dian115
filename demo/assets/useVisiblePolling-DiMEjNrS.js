@@ -1,0 +1,1 @@
+import{c as r}from"./adaptive-polling-BCZpnsva.js";import{w as s,o,m as n}from"./runtime-core.esm-bundler-zLWekKGG.js";function c(e){let t=!1;const l=r({poll:e.poll,isActive:()=>!0,activeIntervalMs:e.intervalMs});function a(){t&&(e.enabled?.()??!0)?l.start(e.immediate??!1):l.stop()}s(()=>e.enabled?.()??!0,a),o(()=>{t=!0,a()}),n(()=>{t=!1,l.stop()})}export{c as u};

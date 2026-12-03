@@ -1,0 +1,9 @@
+{
+  "version": "5.1.11",
+  "updated_at": "2026-12-03T23:16:17+08:00",
+  "entries_sha256": {
+    "index.html": "f39280e18db674acfb6c8363b0ed0f3c5e7ecaf8e437dcc2652432d35a91d1bb",
+    "portal/index.html": "6695d7f439cd64c74224c182671a10395b4c8479a7c93c47747ebdacf5037026",
+    "media/index.html": "986936bcdbf5652b34d908ccc7d9488329640b307c2df667d81cb324912f84a3"
+  }
+}
