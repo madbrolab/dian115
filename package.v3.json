@@ -1,0 +1,17 @@
+{
+  "Dian115Bridge": {
+    "name": "DIAN115 PT 连接",
+    "description": "提供站点搜索与取种；种子解析、筛选、下载及订阅由 DIAN115 管理。",
+    "labels": "站点,工具",
+    "version": "2.0.0",
+    "icon": "",
+    "author": "DIAN115",
+    "level": 1,
+    "release": true,
+    "system_version": ">=3.3.0,<4.0.0",
+    "plugin_readme": "https://github.com/madbrolab/dian115/blob/main/docs/plugin-platform/examples/moviepilot-bridge/README.md",
+    "history": {
+      "v2.0.0": "支持 MoviePilot V3 原生安装、站点搜索、RSS、账号统计与取种。"
+    }
+  }
+}
