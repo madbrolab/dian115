@@ -10,13 +10,13 @@
     {
       "id": "bot.guanying.v3",
       "name": "观影 · 订阅管家",
-      "version": "3.6.4",
+      "version": "3.6.5",
       "author": "癫哥",
       "description": "多站点观影资源检索、季集匹配、115 离线与分享转存、入库核对和订阅集数回写。",
-      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/guanying-3.6.4",
-      "changelog": "- 修复热门榜、分类片库和搜索结果的海报无法显示问题。\n- 作品详情切换季数时会显示对应海报。图片加载失败后，重新读取列表即可重试。\n- 加快片库首次打开速度，搜索和详情查到结果后即可显示。\n- 新配置的默认请求间隔从 1200 毫秒缩短至 500 毫秒，已保存的设置继续生效。",
-      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/guanying-3.6.4/bot.guanying.v3-3.6.4.dian115p",
-      "sha256": "f9bd4600878ddbbf0e9fec407d1563fb6b5e15d99b1b46afb30f9cbc390b190e",
+      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-porcelain-20261205",
+      "changelog": "统一瓷白／石墨灰配色，跟随宿主浅色、深色主题。\n优化按钮、表单、弹窗和手机布局。\n请等待 DIAN115 宿主更新后，再更新或安装本轮插件。",
+      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-porcelain-20261205/bot.guanying.v3-3.6.5.dian115p",
+      "sha256": "b7b82b9ab2848966e755844f8eefd2e2a50131ebe73d02a77dd4287ebe481a0b",
       "delivery": "protected-v4",
       "permissions": [
         "browser"
@@ -48,6 +48,9 @@
           "GET /api/extensions/v3/{id}/runs/{run}",
           "POST /api/extensions/v3/{id}/browser"
         ],
+        "files": [],
+        "notifications": false,
+        "risk": "保存用户填写的站点账号密码到插件加密 KV；保存独立站点 Cookie，支持所选域名 CookieCloud 导入；可登录所选站点、向固定115账号目录提交磁力离线或分享转存；核对后按用户开关回写订阅集数。定时查询与自动转存默认关闭。观影接口为全量快照；可选宿主缓存采用3.5增量窗口。未知提交结果停止重发，停用/卸载由宿主停止任务；共享 Chromium 执行所选站点页面脚本，按站点与账号会话隔离档案，显式双向同步 Cookie；浏览器代理来自插件私有设置，任务结束关闭会话。不使用浏览器提交账号、转存或订阅写入。；只读浏览遇到瞬时失败由宿主按退避计划重试，登录、115转存和订阅回写不自动重发；时间不足时保存进度，取消立即终止后续请求。",
         "sites": [
           "https://www.xn--wcv59z.com；安装后由用户填写的观影镜像地址",
           "https://static.1234cdn.com：只读页面引用的登录协议脚本，不执行代码，不发送账号或站点Cookie",
@@ -58,21 +61,19 @@
           "page.invalid：本地相对URL解析占位，不发起网络请求",
           "https://vuejs.org、https://www.w3.org：Vue错误说明链接与SVG命名空间常量，不作为业务请求目标"
         ],
-        "files": [],
-        "notifications": false,
-        "risk": "保存用户填写的站点账号密码到插件加密 KV；保存独立站点 Cookie，支持所选域名 CookieCloud 导入；可登录所选站点、向固定115账号目录提交磁力离线或分享转存；核对后按用户开关回写订阅集数。定时查询与自动转存默认关闭。观影接口为全量快照；可选宿主缓存采用3.5增量窗口。未知提交结果停止重发，停用/卸载由宿主停止任务；共享 Chromium 执行所选站点页面脚本，按站点与账号会话隔离档案，显式双向同步 Cookie；浏览器代理来自插件私有设置，任务结束关闭会话。不使用浏览器提交账号、转存或订阅写入。；只读浏览遇到瞬时失败由宿主按退避计划重试，登录、115转存和订阅回写不自动重发；时间不足时保存进度，取消立即终止后续请求。"
+        "ui": "UI 只动态加载宿主公开的 ctx.ui.styles.porcelain.v1（兼容路径 /plugin-ui/porcelain/v1/index.js），获取公共样式；不加载第三方远程脚本。采用此风格是本插件的选择，不限制其他插件自定义样式。"
       }
     },
     {
       "id": "bot.wangyougu",
       "name": "忘忧谷",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": "癫哥",
       "description": "忘忧谷发现、搜索、磁力订阅与会话失效通知。",
-      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-pwa-20261122",
-      "changelog": "手机可直接打开主菜单或返回插件中心，作品详情弹层跟随窗口大小。",
-      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-pwa-20261122/bot.wangyougu-8fa157c5-8415-479d-8130-285f111598a7.dian115p",
-      "sha256": "6f067e70a436f444c550d11ff353bb221f36665779f16411b9bf3759d5bcd663",
+      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-porcelain-20261205",
+      "changelog": "统一瓷白／石墨灰配色，跟随宿主浅色、深色主题。\n优化按钮、表单、弹窗和手机布局。\n请等待 DIAN115 宿主更新后，再更新或安装本轮插件。",
+      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-porcelain-20261205/bot.wangyougu-1.0.5.dian115p",
+      "sha256": "2ed0b3ab62f5ea428ba70bbb17f8cad73667a7ef8834b6209f354f13dc0158a1",
       "delivery": "protected-v4",
       "permissions": [],
       "keywords": [
@@ -98,25 +99,26 @@
           "PUT /api/extensions/v3/{id}/storage/{key}",
           "GET /api/extensions/v3/_notify/channels"
         ],
+        "files": [],
+        "notifications": true,
+        "risk": "用户配置的站点账号、临时验证码保存在插件加密KV，会话Cookie独立保存；验证码登录、创建宿主订阅、固定115账号目录的磁力离线、媒体库核对后可选集数回写。仅磁力，不下载种子或其他网盘链接。定时更新、自动提交、集数回写和失效通知默认关闭。通知使用宿主Telegram/企业微信渠道并持久去重。站点为快照查询，无时间增量接口。任务中断或未知提交结果先核对，禁止自动重发。停用/卸载由宿主取消任务并清理默认数据。",
         "sites": [
           "https://wangyougu.net：列表、搜索、作品、资源、验证码及账号登录；可由用户更改为其可信同站镜像",
           "页面海报仅来自配置站点 /Uploads/Picture/ 或 TMDB https://image.tmdb.org"
         ],
-        "files": [],
-        "notifications": true,
-        "risk": "用户配置的站点账号、临时验证码保存在插件加密KV，会话Cookie独立保存；验证码登录、创建宿主订阅、固定115账号目录的磁力离线、媒体库核对后可选集数回写。仅磁力，不下载种子或其他网盘链接。定时更新、自动提交、集数回写和失效通知默认关闭。通知使用宿主Telegram/企业微信渠道并持久去重。站点为快照查询，无时间增量接口。任务中断或未知提交结果先核对，禁止自动重发。停用/卸载由宿主取消任务并清理默认数据。"
+        "ui": "UI 只动态加载宿主公开的 ctx.ui.styles.porcelain.v1（兼容路径 /plugin-ui/porcelain/v1/index.js），获取公共样式；不加载第三方远程脚本。采用此风格是本插件的选择，不限制其他插件自定义样式。"
       }
     },
     {
       "id": "bot.zhuiguang",
       "name": "追光",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": "癫哥",
       "description": "豆瓣影视与 Bangumi 新番追新，固定 Emby 实例、120 条订阅上限与持久停订保护。",
-      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-pwa-20261122",
-      "changelog": "页头加入手机主菜单和返回入口，优化横屏详情弹窗与窄屏排布。",
-      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-pwa-20261122/bot.zhuiguang-6b9c39c0-6d87-4dbf-a064-3fe1807bb084.dian115p",
-      "sha256": "1924f83ec211b92f1cae6c6a83fc752f52ae9280763e28df0812dce7b4dc9b03",
+      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-porcelain-20261205",
+      "changelog": "统一瓷白／石墨灰配色，跟随宿主浅色、深色主题。\n优化按钮、表单、弹窗和手机布局。\n请等待 DIAN115 宿主更新后，再更新或安装本轮插件。",
+      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-porcelain-20261205/bot.zhuiguang-1.0.3.dian115p",
+      "sha256": "806dbadf0bbe6c03f42b97087c89c4aa40005f322fd6f6306f962833bbdf4e73",
       "delivery": "protected-v4",
       "permissions": [],
       "keywords": [
@@ -140,26 +142,27 @@
           "PUT /api/extensions/v3/{id}/storage/{key}",
           "GET /api/extensions/v3/{id}/network-capabilities"
         ],
+        "files": [],
+        "notifications": false,
+        "risk": "默认关闭自动订阅，用户选择固定且非零 Emby 实例后启用。创建宿主聚合订阅会触发宿主已配置来源的搜索和转存。最多管理120条占用中的订阅（含提交中和未知结果）；已完成及确认删除的记录不占用。宿主确认404或用户停止订阅后持久停订，同一媒体跨来源不自动重建，手动恢复方可解除。结果未知先核对，不自动重发。外部目录使用快照查询并标注获取时间，不冒充时间增量；资源搜索与转存交给宿主，无插件全量缓存扫描。用户在页面停止订阅会删除对应宿主订阅，不删除媒体文件。数据仅存插件KV；停用/卸载由宿主取消任务，卸载清除默认数据，已创建宿主订阅不撤销。",
         "sites": [
           "https://movie.douban.com：公开热门电影/剧集列表、建议搜索、作品详情，不登录",
           "https://api.bgm.tv：公开放送日历、动画搜索、作品详情，不登录",
           "海报图片来自 https://*.doubanio.com、https://lain.bgm.tv、https://image.tmdb.org；来源链接仅由用户点击打开"
         ],
-        "files": [],
-        "notifications": false,
-        "risk": "默认关闭自动订阅，用户选择固定且非零 Emby 实例后启用。创建宿主聚合订阅会触发宿主已配置来源的搜索和转存。最多管理120条占用中的订阅（含提交中和未知结果）；已完成及确认删除的记录不占用。宿主确认404或用户停止订阅后持久停订，同一媒体跨来源不自动重建，手动恢复方可解除。结果未知先核对，不自动重发。外部目录使用快照查询并标注获取时间，不冒充时间增量；资源搜索与转存交给宿主，无插件全量缓存扫描。用户在页面停止订阅会删除对应宿主订阅，不删除媒体文件。数据仅存插件KV；停用/卸载由宿主取消任务，卸载清除默认数据，已创建宿主订阅不撤销。"
+        "ui": "UI 只动态加载宿主公开的 ctx.ui.styles.porcelain.v1（兼容路径 /plugin-ui/porcelain/v1/index.js），获取公共样式；不加载第三方远程脚本。采用此风格是本插件的选择，不限制其他插件自定义样式。"
       }
     },
     {
       "id": "bot.zlibrary",
       "name": "Z-Library 书库",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "author": "癫哥",
-      "description": "纸张手帐风格的电子书插件：账号/CK/CookieCloud 登录，搜索与版本选择，批量下载、恢复核对、保存到宿主或 CD2/115，附 EPUB/PDF/TXT 轻量预览。",
-      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/zlibrary-1.2.6",
-      "changelog": "修复电子书传完后校验失败、无法入库的问题。下载任务顶部可直接处理待核对书籍。已传完的文件可恢复到书库，无需再次消耗下载额度。",
-      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/zlibrary-1.2.6/bot.zlibrary-1.2.6.dian115p",
-      "sha256": "223ee8a6131bbd9ee15b53401582b599fec5dfa52f733bc142184ea26e29e0b9",
+      "description": "电子书搜索与书库管理：账号/CK/CookieCloud 登录，版本选择、批量下载、恢复核对、保存到宿主或 CD2/115，附 EPUB/PDF/TXT 轻量预览。",
+      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-porcelain-20261205",
+      "changelog": "统一瓷白／石墨灰配色，跟随宿主浅色、深色主题。\n优化按钮、表单、弹窗和手机布局。\n请等待 DIAN115 宿主更新后，再更新或安装本轮插件。",
+      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-porcelain-20261205/bot.zlibrary-1.2.7.dian115p",
+      "sha256": "df335ba0a8b9b33f62fa49bb9375b74f04a295fa7e5f238a23cd1d3b07f4910a",
       "delivery": "protected-v4",
       "permissions": [],
       "keywords": [
@@ -168,7 +171,6 @@
         "书库"
       ],
       "declared_usage": {
-        "purpose": "用户主动登录、导入 CK、搜索与浏览电子书、获取所选具体版本、保存到目录、阅读已保存文件及管理收藏和缓存。",
         "apis": [
           "插件自身 settings、storage、HTTP、cookies/import、jobs/runs、files/download 和网络能力探测",
           "本站 EAPI 请求从当前插件会话读取匹配该请求的账号 Cookie，用于同源账号认证头。书目明确拒绝访问时，可再读取一次账号资料以核验会话。",
@@ -176,19 +178,20 @@
           "用户点击 CookieCloud 登录时仅 read 当前站点匹配域，不调用 write，不读取 115 Cookie",
           "用户点击宿主网页验证时，先查询本插件 network-capabilities，再调用 http.render；不读取系统设置"
         ],
+        "bundled_libraries": "Vue、Lucide、fflate、DOMPurify 及许可证。无 WebAssembly、PDF 引擎、浏览器存储模块、运行时 eval 或 Function 构造器。标准命名空间和库文档链接不用于联网。",
+        "credentials": "真实凭据不包含在插件中。账号密码通过页面 HTTP 直接登录，不写入任务 input 或日志；仅在用户勾选记住密码时写入加密 settings。CK 导入独立 Cookie 会话；页面输入完成后清空。多账号按配置及站点用户 ID 隔离书库。签名下载 URL 临时保存在加密 KV，不返回 UI 和任务日志，完成后删除。",
+        "files": "先用 save_to 流式写入插件 staging，校验类型、大小和 SHA-256，再写入插件 library。用户配置的宿主/CD2 挂载目录以真实绝对路径复制保存，不使用 115 离线下载。未知复制结果先核对，不覆盖文件。清理缓存只删除当前账号 library 内记录对应文件，移除记录不删除外部文件。",
+        "network_listeners": false,
+        "notifications": false,
+        "purpose": "用户主动登录、导入 CK、搜索与浏览电子书、获取所选具体版本、保存到目录、阅读已保存文件及管理收藏和缓存。",
+        "reader": "仅提供常见格式的轻量预览。PDF 使用浏览器原生预览，不内置 PDF.js、WASM 或解码器；EPUB 使用 fflate 解压并限额，DOMPurify 消毒，章节在 allow-scripts 且不含 allow-same-origin 的独立沙箱 srcdoc 中显示，CSP 禁止网络和书内脚本，仅可信非外部脚本上报章节链接与滚动位置。TXT 以转义的纯文本显示。预览器不持有 SDK、CK 或任意宿主文件读取能力。",
         "sites": [
           "https://z-library.biz：用户指定的初始入口；其他公开 HTTPS 入口由用户在账号设置中明确填写，不自动向镜像轮流发送凭据",
           "所配置站点 API 返回的公开 HTTPS 封面与电子书 CDN；封面使用独立匿名会话，下载凭据仅由宿主 Cookie 域规则匹配，拒绝 IP/本地域/115 凭据域",
-          "不加载远程 JavaScript；UI 仅打包 Vue、Lucide、fflate 和 DOMPurify。PDF 使用浏览器原生能力。"
+          "除宿主公开的 porcelain v1 样式模块外，不加载远程 JavaScript；UI 打包 Vue、Lucide、fflate 和 DOMPurify。PDF 使用浏览器原生能力。"
         ],
-        "credentials": "真实凭据不包含在插件中。账号密码通过页面 HTTP 直接登录，不写入任务 input 或日志；仅在用户勾选记住密码时写入加密 settings。CK 导入独立 Cookie 会话；页面输入完成后清空。多账号按配置及站点用户 ID 隔离书库。签名下载 URL 临时保存在加密 KV，不返回 UI 和任务日志，完成后删除。",
-        "files": "先用 save_to 流式写入插件 staging，校验类型、大小和 SHA-256，再写入插件 library。用户配置的宿主/CD2 挂载目录以真实绝对路径复制保存，不使用 115 离线下载。未知复制结果先核对，不覆盖文件。清理缓存只删除当前账号 library 内记录对应文件，移除记录不删除外部文件。",
-        "reader": "仅提供常见格式的轻量预览。PDF 使用浏览器原生预览，不内置 PDF.js、WASM 或解码器；EPUB 使用 fflate 解压并限额，DOMPurify 消毒，章节在 allow-scripts 且不含 allow-same-origin 的独立沙箱 srcdoc 中显示，CSP 禁止网络和书内脚本，仅可信非外部脚本上报章节链接与滚动位置。TXT 以转义的纯文本显示。预览器不持有 SDK、CK 或任意宿主文件读取能力。",
-        "writes": "下载链接解析可能消耗站点下载额度。解析、写盘与复制前后保存检查点；超时不盲目重新申请链接。用户主动点击时才向站点写入收藏；远端收藏结果未知时要求核对。 查询和下载使用宿主 API 3.13 重试；传输仅复用原签名链接，链接申请结果未知保持 conflict 并人工核对；远端收藏不自动重试。",
-        "bundled_libraries": "Vue、Lucide、fflate、DOMPurify 及许可证。无 WebAssembly、PDF 引擎、浏览器存储模块、运行时 eval 或 Function 构造器。标准命名空间和库文档链接不用于联网。",
-        "notifications": false,
-        "network_listeners": false,
-        "ui": "页面采用本地纸张主题，跟随宿主明暗模式，适配容器宽度与手机安全区；返回入口仅调用 ctx.navigation.close 卸载页面，不停止下载任务。原生 dialog 内显示操作反馈，不覆盖宿主全局样式。"
+        "ui": "页面调用宿主公开的 porcelain v1 样式，跟随明暗模式，适配容器宽度与手机安全区；返回入口仅调用 ctx.navigation.close 卸载页面，不停止下载任务。原生 dialog 内显示操作反馈，不覆盖宿主全局样式。 UI 只动态加载宿主公开的 ctx.ui.styles.porcelain.v1（兼容路径 /plugin-ui/porcelain/v1/index.js），获取公共样式；不加载第三方远程脚本。采用此风格是本插件的选择，不限制其他插件自定义样式。",
+        "writes": "下载链接解析可能消耗站点下载额度。解析、写盘与复制前后保存检查点；超时不盲目重新申请链接。用户主动点击时才向站点写入收藏；远端收藏结果未知时要求核对。 查询和下载使用宿主 API 3.13 重试；传输仅复用原签名链接，链接申请结果未知保持 conflict 并人工核对；远端收藏不自动重试。"
       }
     },
     {
@@ -256,13 +259,13 @@
     {
       "id": "dian115.missing-subscribe",
       "name": "缺集自动订阅",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "author": "癫哥",
       "description": "按多条规则筛选宿主缺集结果，自动创建或合并聚合订阅，支持试运行、审核队列与观察期。",
-      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-pwa-20261122",
-      "changelog": "手机页头增加主菜单和返回入口，编辑规则收起后可继续操作原按钮。",
-      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-pwa-20261122/dian115.missing-subscribe-f57129a9-c9c4-4fa9-a984-89719447d935.dian115p",
-      "sha256": "c80a2d5f772dac32f6c8ec7c9df8706351912dcb8c31f2517a2240ae1d104da7",
+      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-porcelain-20261205",
+      "changelog": "统一瓷白／石墨灰配色，跟随宿主浅色、深色主题。\n优化按钮、表单、弹窗和手机布局。\n请等待 DIAN115 宿主更新后，再更新或安装本轮插件。",
+      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-porcelain-20261205/dian115.missing-subscribe-1.2.3.dian115p",
+      "sha256": "5b2c223554553982ed7e1557785141733b254b0d32a9b499c470bf4903fcd62e",
       "delivery": "protected-v4",
       "permissions": [],
       "keywords": [
@@ -284,23 +287,24 @@
           "PATCH /api/subscribe/pool/intents/{id}/episodes",
           "GET /api/emby-manager/tmdb-image"
         ],
-        "sites": [],
         "files": [],
         "notifications": true,
         "risk": "按用户规则创建或合并聚合订阅，宿主随后可能自动搜索和转存；自动运行默认关闭。提交前保存意图、回执与检查点；未知结果保留待核对且不自动重发。读取缺集报告会让宿主校准读到的剧集，该接口尚不属于稳定公开契约。页面仅修改自己的 DOM，使用宿主图片代理展示 TMDB 海报。",
-        "storage": "保留 settings、rules、ledger、review、ignored、history、preview、last_run；pending_action 保存尚待核对的订阅意图，不保存宿主凭据"
+        "sites": [],
+        "storage": "保留 settings、rules、ledger、review、ignored、history、preview、last_run；pending_action 保存尚待核对的订阅意图，不保存宿主凭据",
+        "ui": "UI 只动态加载宿主公开的 ctx.ui.styles.porcelain.v1（兼容路径 /plugin-ui/porcelain/v1/index.js），获取公共样式；不加载第三方远程脚本。采用此风格是本插件的选择，不限制其他插件自定义样式。"
       }
     },
     {
       "id": "tingxu.music",
       "name": "听序",
-      "version": "2.2.4",
+      "version": "2.2.5",
       "author": "癫哥",
       "description": "听序音乐播放器，聚合五平台榜单、场景电台、风格曲库、跨平台回退与同步歌词，支持收藏、下载及 OpenSubsonic。",
-      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/tingxu-2.2.4",
-      "changelog": "刷新榜单和电台时复用未变曲目，只有资料变动才更新歌曲。\n重复搜索相同曲目时跳过重复写入，播放器分段读取同一首歌时复用已有播放记录。\n第三方播放器连续上报进度时合并保存，暂停、拖动和听歌历史仍及时记录。",
-      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/tingxu-2.2.4/tingxu.music-2.2.4.dian115p",
-      "sha256": "ba122fd4bf73e7d14457e5b4c7f506fa0e2173b8bab0dc33310dfa52d818f64a",
+      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-porcelain-20261205",
+      "changelog": "统一瓷白／石墨灰配色，跟随宿主浅色、深色主题。\n优化按钮、表单、弹窗和手机布局。\n请等待 DIAN115 宿主更新后，再更新或安装本轮插件。",
+      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-porcelain-20261205/tingxu.music-2.2.5.dian115p",
+      "sha256": "e801ddf6192858d91f3b1ec4accd3012ab2cf3ef5f23cc943a69365cbe306edb",
       "delivery": "protected-v4",
       "permissions": [
         "browser"
@@ -345,7 +349,8 @@
           "kuwo.cn",
           "imge.kugou.com",
           "d.musicapp.migu.cn"
-        ]
+        ],
+        "ui": "UI 只动态加载宿主公开的 ctx.ui.styles.porcelain.v1（兼容路径 /plugin-ui/porcelain/v1/index.js），获取公共样式；不加载第三方远程脚本。采用此风格是本插件的选择，不限制其他插件自定义样式。"
       }
     }
   ]

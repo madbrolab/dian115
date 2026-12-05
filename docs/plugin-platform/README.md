@@ -23,6 +23,8 @@
 - [安全限制](reference/security.md) · [安全审查](guides/security-audit.md) · [公开材料边界](publication-policy.md)
 - [插件包格式](guides/package-format.md) · [加密交付、编译 MCP 与正式发布](guides/encrypted-delivery.md) · [市场规范](guides/market.md)
 
+- [推荐前端样式（可选）](reference/ui-porcelain.md)：宿主瓷白／石墨灰配色文件、公共组件样式与按需接入；也可自由选择其他风格。
+
 ## 安装与权限
 
 安装会展示实际代码静态分析、作者声明、已识别接口和站点以及未确定范围。等级和声明只作告知；宿主仍执行[权限检查](reference/security.md)：受限调用在安装时拒绝或运行时返回 403；公开文档只收录插件可调用的接口。安装后代码被修改即停用，需重新安装。宿主原有登录、授权版本与业务参数校验继续适用。

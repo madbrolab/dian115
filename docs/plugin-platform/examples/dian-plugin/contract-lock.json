@@ -1,5 +1,5 @@
 {
-  "README.md": "10f74f70def5006d8d6dd09bdbe1bdbdf9c40ab355fd71043acc606ff0cd1604",
+  "README.md": "68670dbeeb17e811f57af5f3eefccda8133897db755c1955cd9eab1e1d55cf3c",
   "publication-policy.md": "04a723b57882454db8476d8eb387a2d0d45f01c151e9f9946a06b44f0064d1d2",
   "manifest.schema.json": "e3fed0034b604e766aac72b766a571859f8caec589f92098aabbd5867e29129f",
   "market-index.schema.json": "35ab7711e9c5938cab40bc9b481ab5c1ea9288751c910eaa87f332c0495e1f31",
@@ -16,7 +16,7 @@
   "guides/package-format.md": "fe94ee8e74bbff8f3d3bae7339f5ab7c56dfdf206070aea5968287f6d6ff4033",
   "guides/troubleshooting.md": "b58bcfbf3094a0dba39544b59f9ad338045ca6f991139e7a17e256b21554eadf",
   "guides/skill-installation.md": "6fe252fec2eea2794920b1d0ed4f546d5b3a2718532e38dfbb3e815f8d90642d",
-  "guides/market.md": "4ee3e1c1c94cf2bcb4e1d42ae1b360ecb8cb1a0a7cadc910232690022e6b8af6",
+  "guides/market.md": "516f52d9539fb372be51418ec72d749731563dd357a2edb805a1aad8117d7922",
   "reference/api-reference.md": "4d06e186df0fe965d2154a1e9a0910b57397722ff944543aa574a4d9d5f6f9f3",
   "reference/media-and-ai.md": "cc760927f7a15af555a3abfab5541d6fe76c50d873a727396ebfc5a13cb8eb8c",
   "reference/subscriptions.md": "c628177d47bf180af0b8b42266dab632cd6f615c4e42cc064b13828f8f164422",
@@ -26,7 +26,8 @@
   "reference/manifest.md": "9f3b94aff84ff8ef5e313b9247cc636dd0f5e6cc0d88f3acddf3a5d8f2f97f23",
   "reference/network.md": "f065bf94ea8ee29d0875c08c7853366a4837d4bf2d28476fd72d4314341f999d",
   "reference/browser.md": "89b2ca59fd6b5583047ad5c8198ee2a6b80bae346c1afa8515bbf4c0c7b3e15c",
-  "reference/ui-theme.md": "b850cdd885fd23d974e13d4d0feb83d901b2282d2bf879080cf7cad54ef52ea8",
+  "reference/ui-theme.md": "ca9e7074c18bfff3c8615e276315f15f13f648d7da18e53e12ec5dcef86458ec",
+  "reference/ui-porcelain.md": "803c7803b67f9d46ffd3d843ac8a12c04011da40adf951d6b11245ac433088da",
   "reference/security.md": "a072c0503fd2c2c815f96ed12bf78eb8164fcb8fbbe8e5015a060f4588e87305",
   "conformance/project-check.mjs": "f0bdf7f87cdec2264c5406e40387dcb3ab2dc694b0fdcbbcce3dc48d8baabb4d",
   "conformance/audit.mjs": "745f8523e406c2e585b86e33ee69486ef8d1af27556c4059d0b40688894de258",
@@ -46,7 +47,7 @@
   "conformance/verify-public-surface.mjs": "bdfd46756524b3325f7be05bf05bb27a99bb32a685479fa16c2a135753684966",
   "conformance/README.md": "cc65893ee06217c8f91520c9f05dcc93383cab69cedb5235de4ebc2ee9080a49",
   "examples/sdk/index.js": "1ec646476afd4e1ed4c98853961cce6c327acf7f2a51024780e51d1a485ea4ff",
-  "examples/sdk/index.d.ts": "2a1dec8e06c8cc610b6249b5ed8319c04bad90b9ea71d25270032223b734ed1b",
+  "examples/sdk/index.d.ts": "d9ae23bc5b03aac24b7f213527ce7edda604c92756244183d0bb84d07fa0176e",
   "examples/sdk/core-types.d.ts": "507d6d4db770d4aca91fc719a8f1f1f55ba1e2018fbfea745ba8986aaed09285",
   "examples/sdk/background.d.ts": "9ccfe48454172fa8cdc17c9789709aab12ce16340ce29cb6489b074bd0123196",
   "examples/sdk/host-api.d.ts": "158b89c2dc6b8799be89592cae837be8a5d32085971ad781ef755e74c2b7ad27",
@@ -58,5 +59,11 @@
   "examples/complete-plugin/jobs/job.js": "625390a1e67c3408aa4d78a54ce5a57011b05d497f193bf242e1c4ec75de0019",
   "examples/complete-plugin/jobs/events.js": "612cd34d3d545e76a7ee366bd7e13bec9361192dd9a1e797ee3bf32899e8d5e9",
   "examples/complete-plugin/jobs/http.js": "406e79dbb053dd3a8a5e02c83b3aa7c1aceaa40bfab688febae31c87245680d7",
-  "examples/complete-plugin/README.md": "8a2f025cfe360f81ce0c67505fa378c8c64714b8d5c61062aa574b110020767a"
+  "examples/complete-plugin/README.md": "8a2f025cfe360f81ce0c67505fa378c8c64714b8d5c61062aa574b110020767a",
+  "examples/ui-porcelain/tokens.css": "6c0f45ea5d380c9e2e0c1aefe1fc5f9533aac0acaf97a61810d723dce5291d75",
+  "examples/ui-porcelain/components.css": "fe36459b53e8aa2263cbb5b97f6d133eec6adfa1160e86bbd3ef12920e43f69c",
+  "examples/ui-porcelain/theme.js": "c43a430fdd40ccc171be50c6225e0911e23f67092eff9052a1bbf6f2da6b8088",
+  "examples/ui-porcelain/compiler.js": "1c5256d0bc2e9d699a949aa351c5f3a5ba4d54ab875ced1834d1549bf451290a",
+  "examples/ui-porcelain/index.js": "879d01c3ac27b3cbb1dc1c296affdc321b798be7fa73d2665a17aecc78b8f07f",
+  "examples/ui-porcelain/index.d.ts": "28c953c9378d991eae25de85a29ddd3497959190b69d183d9a838454f27b3a0f"
 }

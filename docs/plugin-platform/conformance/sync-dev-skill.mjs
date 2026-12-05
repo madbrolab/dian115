@@ -33,11 +33,13 @@ for(const name of [
   'reference/network.md',
   'reference/browser.md',
   'reference/ui-theme.md',
+  'reference/ui-porcelain.md',
   'reference/security.md',
 ])add(name)
 for(const name of ['project-check.mjs','audit.mjs','audit.test.mjs','market-check.mjs','runtime-check.mjs','pack.mjs','openapi-check.mjs','generate-reference.mjs','openapi-model.mjs','annotate-openapi.mjs','generate-sdk-types.mjs','api-glossary.json','api-cookbook.json','sdk-types.check.ts','sdk.test.mjs','verify-public-surface.mjs','README.md'])add('conformance/'+name)
 for(const name of ['index.js','index.d.ts','core-types.d.ts','background.d.ts','host-api.d.ts','README.md'])add('examples/sdk/'+name)
 for(const name of ['plugin.json','ui/page.js','ui/ai.js','ui/icon.svg','jobs/job.js','jobs/events.js','jobs/http.js','README.md'])add('examples/complete-plugin/'+name)
+for(const name of ['tokens.css','components.css','theme.js','compiler.js','index.js','index.d.ts'])add('examples/ui-porcelain/'+name)
 const hash=b=>createHash('sha256').update(b).digest('hex'),lock=Object.fromEntries([...expected].map(([path,data])=>[path,hash(data)]))
 if(check){for(const [path,data]of expected)if(!existsSync(resolve(target,path))||hash(readFileSync(resolve(target,path)))!==hash(data))throw Error('skill 材料未同步：'+path);const actual=JSON.parse(readFileSync(resolve(root,'examples/dian-plugin/contract-lock.json'),'utf8'));if(JSON.stringify(actual)!==JSON.stringify(lock))throw Error('skill 摘要未同步')}else{rmSync(target,{recursive:true,force:true});for(const [path,data]of expected){const dest=resolve(target,path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,data)};writeFileSync(resolve(root,'examples/dian-plugin/contract-lock.json'),JSON.stringify(lock,null,2)+'\n')}
 console.log('skill 公开材料 '+(check?'一致':'已同步'))

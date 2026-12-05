@@ -46,6 +46,14 @@ description: 开发、修改、排错和审查 DIAN115 v3 第三方插件（.dia
 
 更多规则和常见错误见 [references/development.md](references/development.md)，开始写代码前读一遍。
 
+## 前端样式建议（可选）
+
+开发或重设计插件页面时，建议采用宿主的瓷白／石墨灰 Glisse 风格，先读 [推荐前端样式](assets/public-kit/reference/ui-porcelain.md)。优先使用宿主公共入口；公开的配色、组件规则、主题辅助和类型声明同时保留在 `assets/public-kit/examples/ui-porcelain/`，可供查阅或自行维护兼容样式。
+
+这是建议，不是要求。用户选择其他风格时尊重其选择；不把样式作为安装、更新、权限、商店或开发检查的准入条件，不自动重设计无关页面。Vue / 原生 JavaScript 保留现有技术栈，Glisse 仅作视觉参考，不为采用样式引入 React；已有 React Glisse 页面使用该库的公开属性和主题变量。样式限定在插件根节点，跟随宿主主题并清理订阅，不复制宿主源码或覆盖宿主导航。保留各插件的业务功能与内容布局。
+
+愿意使用公共样式的插件，优先调用宿主 `ctx.ui?.styles?.porcelain?.v1` 的版本化入口，用 `createStyles()` 与 `bindPorcelainTheme()` 接入，只保留自己的布局和局部适配。旧页面桥可解析同源 `/plugin-ui/porcelain/v1/index.js`，但仍须确认宿主提供 v1；缺失时提示更新宿主或由开发者自行提供兼容样式。保留 v1 兼容性，不将私有宿主组件直接打进插件。独立风格仍完全允许，不以此要求用户改造其他插件。
+
 ## 必须遵守
 
 - 后台脚本不支持 `for await` 和异步生成器，没有 DOM、Node 模块、`require`。

@@ -17,5 +17,7 @@ export interface PluginContext extends MessagingContext {
  notify(options:Notification):Promise<NotificationResult>;
  notifications:{send(options:Notification):Promise<NotificationResult>;channels():Promise<NotifyChannelInfo[]>};cookiecloud:CookieCloudClient;usage():Promise<Record<string,number>>;
  theme?:{readonly mode:'light'|'dark';subscribe(fn:(mode:'light'|'dark')=>void):()=>void};signal?:AbortSignal;
+ /** Optional page-only style catalog. Adoption is never an installation requirement. */
+ ui?:{styles:{porcelain:{v1:string}}};
 }
 export function createPluginContext(id:string,request:Request,options?:{generation?:string;revision?:string;baseURL?:string;close?:()=>void|Promise<unknown>;openSidebar?:()=>void|Promise<unknown>}):PluginContext
