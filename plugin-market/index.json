@@ -197,13 +197,13 @@
     {
       "id": "dian115.audiobook-organizer",
       "name": "有声书整理刮削",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "author": "癫哥",
       "description": "部分源码来自@烤地瓜。有声书 PT 搜索下载、监听清洗与结构化归档，支持书库识别、多源刮削、批次撤销、元数据写回和目录改名。",
-      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/plugins-pwa-20261122",
-      "changelog": "书库增加手机主菜单，整理弹层与批量操作栏适配横屏及底部手势区。",
-      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/plugins-pwa-20261122/dian115.audiobook-organizer-e8b2989e-88af-4fc1-b799-544a1dd972a9.dian115p",
-      "sha256": "39579c100cd3cd836e97bd402b6ef7d1fcab34a33b29108ff8039c470062d3d4",
+      "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/audiobook-organizer-1.2.3",
+      "changelog": "接入宿主公共样式，统一瓷白／石墨灰配色与明暗主题。\n优化按钮、表单、弹窗和手机布局，打开弹窗不自动聚焦编辑框。\n请等待 DIAN115 宿主更新后，再更新或安装本轮插件。",
+      "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/audiobook-organizer-1.2.3/dian115.audiobook-organizer-1.2.3.dian115p",
+      "sha256": "1785004813e341335f738a8f29665876038e31d6580abace418f3856d5c0a7c6",
       "delivery": "protected-v4",
       "permissions": [],
       "keywords": [
@@ -212,7 +212,6 @@
         "整理"
       ],
       "declared_usage": {
-        "purpose": "有声书搜索下载、整理和刮削。PT 复用宿主站点与下载器，保存目录仅本地；整理来源和目标支持本地及 CD2，通过清洗名称识别后按模板归档。",
         "apis": [
           "GET /api/local-dirs",
           "/api/extensions/v3/dian115.audiobook-organizer/hook/*",
@@ -227,6 +226,17 @@
           "POST /api/pt/search",
           "POST /api/pt/download"
         ],
+        "files": [
+          "读取：用户添加的储存库文件夹（含 CD2 挂载路径），只读取目录列表、metadata.json/简介.txt 与音频文件头部标签",
+          "写入插件目录：covers/（刮削与内嵌封面）、tmp/、upload/",
+          "写入书籍文件夹：仅在用户确认“写回文件夹”后写 metadata.json、cover.jpg/png/webp/gif、简介.txt；使用固定暂存内容与摘要检查点，失败时先核对",
+          "改名：确认计划后重命名书籍文件夹；归档：手动确认计划或明确启用规则后，按结构化目录复制/移动来源书籍（包括音频及附件），目标同名不覆盖",
+          "删除：清理插件 covers/、tmp/、upload/ 下的单个缓存文件，以及归档任务自建且已核对为空的 .audiobook-* 暂存目录；不额外删除书库原文件，移动由宿主 move 完成",
+          "归档暂存：目标父目录下建立任务专属 .audiobook-* 文件夹，按原名转入，核对文件树与大小后在暂存目录内改名，再发布到最终目录；只清理本任务的空暂存目录"
+        ],
+        "notifications": false,
+        "purpose": "有声书搜索下载、整理和刮削。PT 复用宿主站点与下载器，保存目录仅本地；整理来源和目标支持本地及 CD2，通过清洗名称识别后按模板归档。",
+        "risk": "下载提交前与转移前后保存检查点；结果不明时要求核对，不自动重发。下载目录排除 CD2。自动归档默认关闭，用户开启后等待目录连续稳定；复制保留来源供做种，移动会改变原路径。临时下载文件不处理，冲突与未识别书目留待处理。",
         "sites": [
           "https://www.ximalaya.com",
           "https://search.ximalaya.com",
@@ -243,17 +253,7 @@
           "https://imagev2.xmcdn.com",
           "http://img1.kuwo.cn"
         ],
-        "files": [
-          "读取：用户添加的储存库文件夹（含 CD2 挂载路径），只读取目录列表、metadata.json/简介.txt 与音频文件头部标签",
-          "写入插件目录：covers/（刮削与内嵌封面）、tmp/、upload/",
-          "写入书籍文件夹：仅在用户确认“写回文件夹”后写 metadata.json、cover.jpg/png/webp/gif、简介.txt；使用固定暂存内容与摘要检查点，失败时先核对",
-          "改名：确认计划后重命名书籍文件夹；归档：手动确认计划或明确启用规则后，按结构化目录复制/移动来源书籍（包括音频及附件），目标同名不覆盖",
-          "删除：清理插件 covers/、tmp/、upload/ 下的单个缓存文件，以及归档任务自建且已核对为空的 .audiobook-* 暂存目录；不额外删除书库原文件，移动由宿主 move 完成",
-          "归档暂存：目标父目录下建立任务专属 .audiobook-* 文件夹，按原名转入，核对文件树与大小后在暂存目录内改名，再发布到最终目录；只清理本任务的空暂存目录"
-        ],
-        "notifications": false,
-        "risk": "下载提交前与转移前后保存检查点；结果不明时要求核对，不自动重发。下载目录排除 CD2。自动归档默认关闭，用户开启后等待目录连续稳定；复制保留来源供做种，移动会改变原路径。临时下载文件不处理，冲突与未识别书目留待处理。",
-        "ui": "页面 DOM 操作仅用于插件挂载区域、样式加载、图片预览、原生 dialog 弹层与焦点；navigation.close 仅返回插件中心，不停止后台任务；www.w3.org 只用于 SVG 命名空间，不联网；无 eval 或 Function 动态执行。"
+        "ui": "页面 DOM 操作仅用于插件挂载区域、样式加载、图片预览、原生 dialog 弹层与焦点；navigation.close 仅返回插件中心，不停止后台任务；www.w3.org 只用于 SVG 命名空间，不联网；无 eval 或 Function 动态执行。 页面按需调用宿主公开的 ctx.ui.styles.porcelain.v1（兼容路径 /plugin-ui/porcelain/v1/index.js）获取公共样式，不加载第三方远程脚本。此风格为可选建议，不限制其他插件的独立样式。"
       }
     },
     {
