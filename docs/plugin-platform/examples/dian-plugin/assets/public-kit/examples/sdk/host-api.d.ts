@@ -191,6 +191,20 @@ export type ExtensionAICompletion = {
   }
 }
 
+export type ExtensionAIProviders = {
+  configured: boolean
+  default_model: string
+  default_provider_id: string
+  providers: Array<{
+    id: string
+    model: string
+    models?: Array<string>
+    /** 名称 */
+    name: string
+    protocol: string
+  }>
+}
+
 /** 一张图片，path 与 url 二选一。 */
 export type ExtensionAIImage = {
   /** 插件文件相对路径或允许读取的宿主绝对路径。 */
@@ -205,20 +219,6 @@ export type ExtensionAIMessage = {
   content?: string
   /** 仅 user 消息可附图。 */
   images?: Array<ExtensionAIImage>
-}
-
-export type ExtensionAIProviders = {
-  configured: boolean
-  default_model: string
-  default_provider_id: string
-  providers: Array<{
-    id: string
-    model: string
-    models?: Array<string>
-    /** 名称 */
-    name: string
-    protocol: string
-  }>
 }
 
 export type ExtensionAIRequest = {
@@ -3346,14 +3346,12 @@ export type PostSchedulerJobsTriggerResponse = {
 }
 
 export type PostSubscribeBatchDeleteRequest = {
-  actor_subscription_ids?: Array<number>
-  pool_intent_ids?: Array<number>
+  pool_intent_ids: Array<number>
 }
 
 export type PostSubscribeBatchDeleteResponse = {
   code?: string
   deleted?: {
-    actor?: number
     pool?: number
     /** 符合条件的总条数 */
     total?: number
@@ -3374,7 +3372,6 @@ export type PostSubscribeDeleteByMediaRequest = {
 export type PostSubscribeDeleteByMediaResponse = {
   code?: string
   deleted?: {
-    actor?: number
     pool?: number
     /** 符合条件的总条数 */
     total?: number
@@ -4273,7 +4270,7 @@ export interface HostRoutes {
   /** 读取整理配置。读取文件整理配置。 */
   "GET /api/organize/config": { query: never; body: never; response: GetOrganizeConfigResponse }
   /** 读取整理历史。读取文件整理历史。 */
-  "GET /api/organize/history": { query: { mode?: string; page?: number; page_size?: number; rule_id?: number; search?: string; status?: string }; body: never; response: GetOrganizeHistoryResponse }
+  "GET /api/organize/history": { query: { mode?: string; page?: number; page_size?: number; rule_id?: number; search?: string; status?: string; action?: string }; body: never; response: GetOrganizeHistoryResponse }
   /** 删除整理历史。删除一条整理历史记录。 */
   "DELETE /api/organize/history/{id}": { query: { action?: string }; body: never; response: DeleteOrganizeHistoryByIdResponse }
   /** 读取整理详情。读取一条整理历史详情。 */
@@ -4422,7 +4419,7 @@ export interface HostRoutes {
   /** 更新订阅入口设置。更新订阅入口设置。 */
   "PUT /api/subscribe/entry-settings": { query: never; body: PutSubscribeEntrySettingsRequest; response: PutSubscribeEntrySettingsResponse }
   /** 读取订阅历史。读取订阅执行历史。 */
-  "GET /api/subscribe/history": { query: { limit?: number; offset?: number }; body: never; response: GetSubscribeHistoryResponse }
+  "GET /api/subscribe/history": { query: { media_type?: string; limit?: number; offset?: number }; body: never; response: GetSubscribeHistoryResponse }
   /** 读取媒体库订阅设置。读取媒体库订阅设置。 */
   "GET /api/subscribe/library-settings": { query: never; body: never; response: GetSubscribeLibrarySettingsResponse }
   /** 更新媒体库订阅设置。更新媒体库订阅设置。 */

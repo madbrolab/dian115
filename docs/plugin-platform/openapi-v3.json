@@ -702,6 +702,59 @@
     ],
     "type": "object"
    },
+   "ExtensionAIProviders": {
+    "properties": {
+     "configured": {
+      "type": "boolean"
+     },
+     "default_model": {
+      "type": "string"
+     },
+     "default_provider_id": {
+      "type": "string"
+     },
+     "providers": {
+      "items": {
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "model": {
+         "type": "string"
+        },
+        "models": {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        "name": {
+         "description": "名称",
+         "type": "string"
+        },
+        "protocol": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "model",
+        "protocol"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "configured",
+     "default_provider_id",
+     "default_model",
+     "providers"
+    ],
+    "type": "object"
+   },
    "ExtensionAIImage": {
     "description": "一张图片，path 与 url 二选一。",
     "type": "object",
@@ -766,59 +819,6 @@
       ]
      }
     ]
-   },
-   "ExtensionAIProviders": {
-    "properties": {
-     "configured": {
-      "type": "boolean"
-     },
-     "default_model": {
-      "type": "string"
-     },
-     "default_provider_id": {
-      "type": "string"
-     },
-     "providers": {
-      "items": {
-       "properties": {
-        "id": {
-         "type": "string"
-        },
-        "model": {
-         "type": "string"
-        },
-        "models": {
-         "items": {
-          "type": "string"
-         },
-         "type": "array"
-        },
-        "name": {
-         "description": "名称",
-         "type": "string"
-        },
-        "protocol": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "id",
-        "name",
-        "model",
-        "protocol"
-       ],
-       "type": "object"
-      },
-      "type": "array"
-     }
-    },
-    "required": [
-     "configured",
-     "default_provider_id",
-     "default_model",
-     "providers"
-    ],
-    "type": "object"
    },
    "ExtensionAIRequest": {
     "properties": {
@@ -9141,19 +9141,17 @@
    },
    "PostSubscribeBatchDeleteRequest": {
     "properties": {
-     "actor_subscription_ids": {
-      "items": {
-       "type": "integer"
-      },
-      "type": "array"
-     },
      "pool_intent_ids": {
       "items": {
        "type": "integer"
       },
+      "minItems": 1,
       "type": "array"
      }
     },
+    "required": [
+     "pool_intent_ids"
+    ],
     "type": "object"
    },
    "PostSubscribeBatchDeleteResponse": {
@@ -9163,9 +9161,6 @@
      },
      "deleted": {
       "properties": {
-       "actor": {
-        "type": "integer"
-       },
        "pool": {
         "type": "integer"
        },
@@ -9215,9 +9210,6 @@
      },
      "deleted": {
       "properties": {
-       "actor": {
-        "type": "integer"
-       },
        "pool": {
         "type": "integer"
        },
@@ -18829,6 +18821,13 @@
       "schema": {
        "type": "string"
       }
+     },
+     {
+      "in": "query",
+      "name": "action",
+      "schema": {
+       "type": "string"
+      }
      }
     ],
     "responses": {
@@ -21865,6 +21864,14 @@
     "description": "读取订阅执行历史。",
     "operationId": "directHost_11c426a5b9581f9f",
     "parameters": [
+     {
+      "description": "按媒体类型筛选订阅执行历史",
+      "in": "query",
+      "name": "media_type",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "description": "本次最多返回的条数",
       "in": "query",

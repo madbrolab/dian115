@@ -164,11 +164,11 @@ try {
 - 单次调用默认 30 秒，最大 120 秒；事件等待最多 25000 毫秒，每批最多 256 条。事件环形缓冲最多 512 条或 4 MiB，单条超过 256 KiB 标记 truncated；丢失事件时 lost=true。
 - 命令参数最多 1 MiB，单条 CDP 消息最多 16 MiB。截图和响应正文占用宿主内存，避免并行获取大内容。
 - **Chromium 使用 `--no-sandbox`**。接口和 profile 隔离不等于网页进程的系统隔离；浏览器漏洞仍可能影响容器内 DIAN115 的数据。继承现有 Docker 限制，不要求 privileged、SYS_ADMIN 或关闭容器 seccomp，也不关闭网页同源检查或 HTTPS 证书验证。
-- 运行包支持 Linux amd64/arm64 按清单选择，当前已验证的二进制为 amd64，不能把架构选择代码视为 ARM64 实测通过。
+- 宿主按清单自动选择 Linux AMD64 或 ARM64 运行包。ARM64 运行包已在模拟 Cortex-A72 的 Linux 环境中验证页面操作、截图与登录档案恢复。
 - FlareSolverr 的 `ctx.http.render` 保持独立，仍是一次页面请求；不会自动升级成 browser，也不复用它的内部浏览器。
 
 ## 运行包来源
 
-来源是[独立仓库 Releases](https://github.com/madbrolab/dian115-browser-runtime/releases/tag/chromium-153.0.8010.0-r1)，地址和清单 SHA256 写在宿主代码里，随宿主版本一起升级，不跟随 latest。新安装在授权激活后自动后台下载，缓存完整时不重复下载。来源没有读取或修改接口；`GET /api/browser/status` 查询状态，`POST /api/browser/install` 在失败后重试安装。
+来源是[独立仓库 Releases](https://github.com/madbrolab/dian115-browser-runtime/releases/tag/chromium-153.0.8010.0-r2)，地址和清单 SHA256 写在宿主代码里，随宿主版本一起升级，不跟随 latest。新安装在授权激活后自动后台下载，缓存完整时不重复下载。来源没有读取或修改接口；`GET /api/browser/status` 查询状态，`POST /api/browser/install` 在失败后重试安装。
 
 清单固定为 `schema_version:1`、`version` 与 `platforms`；平台键如 `linux-amd64`，每项包含 `url`、`sha256`、`size`，指向固定布局的 `.tar.br` 运行包。清单摘要必须匹配宿主内置的值，压缩包摘要及大小必须匹配清单。解压拒绝路径穿越、链接和特殊文件；压缩包最多 512 MiB，解压最多 1 GiB、4096 项。缓存和安装档案位于数据目录 `browser/`，不开放给插件文件接口。

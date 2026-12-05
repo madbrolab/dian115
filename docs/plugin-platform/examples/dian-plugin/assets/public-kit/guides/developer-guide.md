@@ -243,7 +243,7 @@ export async function handle(ctx, req) {
 
 ## 发布
 
-源码目录或 .dian115p 包根目录直接包含 plugin.json。安装先 inspect 展示报告，再用返回 token 确认安装；token 15 分钟失效。更新走 inspect → update，ID 必须一致，先停止活跃任务和目录轮询；保留数据。无旧协议兼容或旧安装迁移。安装过程不调用 run 入口；启用后的定时和消息触发器按清单生效。
+源码目录或 .dian115p 包根目录直接包含 plugin.json。安装先 inspect 展示报告，再用返回 token 确认安装；token 15 分钟失效。更新走 inspect → update，ID 必须一致。宿主准备好新版本后会自动中止该插件的活跃任务和请求，再切换版本。插件数据和任务记录保留。无旧协议兼容或旧安装迁移。安装过程不调用 run 入口；启用后的定时和消息触发器按清单生效。
 
 运行 `node conformance/project-check.mjs <插件目录>` 检查源码，再运行示例测试。安装用户自己选择是否信任；不要用混淆、动态下载代码或遗漏声明来暗示代码已经被完整审核。
 

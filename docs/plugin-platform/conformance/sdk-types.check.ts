@@ -1,4 +1,16 @@
 import type { BackgroundContext } from '../examples/sdk/background.js'
+import type { PluginContext } from '../examples/sdk/index.js'
+import { createStyles, bindPorcelainTheme } from '../examples/ui-porcelain/index.js'
+
+export async function optionalPageStyles(ctx: PluginContext, root: HTMLElement) {
+  const url: string | undefined = ctx.ui?.styles.porcelain.v1
+  if (!url) return
+  const css: string = await createStyles({ root: '.example-plugin', roles: { button: '.save' } })
+  const binding = bindPorcelainTheme(root, ctx)
+  binding.setPreference('host')
+  binding.dispose()
+  return css
+}
 import type { OfflineTaskList, ShareReceiveResult, TmdbMovieDetail } from '../examples/sdk/core-types.js'
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false
 const assert = <T extends true>() => {}

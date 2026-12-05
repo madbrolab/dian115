@@ -23,7 +23,7 @@
 
 ## 页面
 
-有页面的插件必须遵守 [iPhone PWA 页面适配契约](../assets/public-kit/reference/ui-theme.md#iphone-pwa-页面适配契约)。按挂载区排版，安全区由宿主预留。验收覆盖主屏幕模式的横竖屏、软键盘、导航和后台恢复。
+有页面的插件必须遵守 [iPhone PWA 页面适配契约](../assets/public-kit/reference/ui-theme.md#iphone-pwa-页面适配契约)。按挂载区排版，宿主预留顶部和两侧安全区，底部贴边。验收覆盖主屏幕模式的横竖屏、软键盘、导航和后台恢复。
 
 - `mount(element, ctx)` 返回清理函数，异步请求传 `ctx.signal` 或在清理时取消。
 - 宿主隐藏顶栏并预留安全区。插件安排内容间距和导航入口，返回按钮调用 `ctx.navigation.close()`，手机主菜单入口调用 `ctx.navigation.openSidebar()`。HTML 使用 `window.DIAN115Plugin.navigation`。打开主菜单时页面继续挂载，返回插件中心时卸载页面，后台任务继续运行。

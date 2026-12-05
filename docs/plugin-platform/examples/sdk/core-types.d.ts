@@ -12,7 +12,7 @@ export interface AIClient {
 export interface Cookie { name:string;value:string;domain:string;path:string;host_only:boolean;secure:boolean;http_only:boolean;same_site?:'lax'|'strict'|'none'|'';expires_at?:number }
 export interface MultipartFile {field:string;filename?:string;content_type?:string;path?:string;base64?:string;text?:string}
 export interface HTTPRequest {url:string;method?:string;headers?:Headers|Record<string,string>;body?:string;body_base64?:string|Uint8Array;body_file?:string;form?:Record<string,JSONValue>;json?:JSONValue;multipart?:{fields?:Record<string,JSONValue>;files?:MultipartFile[]};
- response_type?:'text'|'base64'|'json';charset?:string;save_to?:string;follow_redirects?:boolean;max_redirects?:number;session?:string;timeout_seconds?:number;max_bytes?:number;cache_seconds?:number;proxy?:string}
+ response_type?:'text'|'base64'|'json';omit_body?:boolean;charset?:string;save_to?:string;follow_redirects?:boolean;max_redirects?:number;session?:string;timeout_seconds?:number;max_bytes?:number;cache_seconds?:number;proxy?:string}
 export interface HTTPResult {status:number;url:string;headers:Headers;body:string;cached:boolean;body_base64?:string;data?:JSONValue;path?:string;size?:number;sha256?:string}
 export interface RenderRequest {endpoint?:string;url:string;session?:string;wait_seconds?:number;timeout_seconds?:number}
 export interface RenderResult {url:string;html:string;user_agent:string;http_status_verified:boolean}

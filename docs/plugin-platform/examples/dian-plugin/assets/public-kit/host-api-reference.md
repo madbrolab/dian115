@@ -6242,6 +6242,7 @@ const res = await ctx.api.get('/api/organize/config')
 | `rule_id` | query | integer |  | 规则 ID（整理规则或同步规则，见所在接口） |
 | `search` | query | string |  |  |
 | `status` | query | string |  |  |
+| `action` | query | string |  |  |
 
 **调用**
 
@@ -9638,16 +9639,12 @@ const res = await ctx.api.get('/api/subscribe/air-calendar')
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `actor_subscription_ids` | integer[] |  |  |
-| `pool_intent_ids` | integer[] |  |  |
+| `pool_intent_ids` | integer[] | 是 |  |
 
 **调用**
 
 ```js
 const res = await ctx.api.post('/api/subscribe/batch-delete', {
-  "actor_subscription_ids": [
-    0
-  ],
   "pool_intent_ids": [
     0
   ]
@@ -9660,7 +9657,6 @@ const res = await ctx.api.post('/api/subscribe/batch-delete', {
 {
   "code": "<code>",
   "deleted": {
-    "actor": 0,
     "pool": 0,
     "total": 0
   },
@@ -9674,7 +9670,6 @@ const res = await ctx.api.post('/api/subscribe/batch-delete', {
 | --- | --- | --- |
 | `code` | string |  |
 | `deleted` | object |  |
-| `deleted.actor` | integer |  |
 | `deleted.pool` | integer |  |
 | `deleted.total` | integer | 符合条件的总条数 |
 | `errors` | string[] | 逐项失败原因 |
@@ -9713,7 +9708,6 @@ const res = await ctx.api.post('/api/subscribe/delete-by-media', {
 {
   "code": "<code>",
   "deleted": {
-    "actor": 0,
     "pool": 0,
     "total": 0
   },
@@ -9727,7 +9721,6 @@ const res = await ctx.api.post('/api/subscribe/delete-by-media', {
 | --- | --- | --- |
 | `code` | string |  |
 | `deleted` | object |  |
-| `deleted.actor` | integer |  |
 | `deleted.pool` | integer |  |
 | `deleted.total` | integer | 符合条件的总条数 |
 | `errors` | string[] | 逐项失败原因 |
@@ -9808,6 +9801,7 @@ const res = await ctx.api.put('/api/subscribe/entry-settings', {
 
 | 名称 | 位置 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- | --- |
+| `media_type` | query | string |  | 按媒体类型筛选订阅执行历史 |
 | `limit` | query | integer |  | 本次最多返回的条数 |
 | `offset` | query | integer |  | 跳过的条数，从 0 开始 |
 
