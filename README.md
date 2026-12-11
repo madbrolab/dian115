@@ -23,10 +23,6 @@
 </p>
 
 <p align="center">
-  <a href="https://t.me/succtxx_bot"><img src="https://img.shields.io/badge/授权私聊-@succtxx__bot-229ED9?style=for-the-badge&amp;logo=telegram&amp;logoColor=white" alt="Telegram 授权私聊 @succtxx_bot" /></a>
-</p>
-
-<p align="center">
   <a href="https://t.me/dian115group">Telegram 交流群</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/madbrolab/dian115/issues">问题反馈</a>
