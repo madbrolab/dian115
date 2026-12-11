@@ -1,0 +1,1 @@
+import{d as s,b as t,g as o,k as r,r as n,A as p}from"./runtime-core.esm-bundler-BIEeUBGV.js";const f=s({__name:"AppSurface",props:{as:{default:"div"}},setup(e){return(a,c)=>(t(),o(p(e.as),{class:"app-surface"},{default:r(()=>[n(a.$slots,"default")]),_:3}))}});export{f as _};

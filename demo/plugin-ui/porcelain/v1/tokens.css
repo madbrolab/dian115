@@ -1,0 +1,88 @@
+/* Optional DIAN115 Porcelain theme, v1. No host-global selectors. */
+[data-dian-ui="porcelain"] {
+  --dp-bg: #eeefed;
+  --dp-panel: #fdfefc;
+  --dp-recess: #f1f2ef;
+  --dp-hover: #f2f4f7;
+  --dp-selected: #fdfefc;
+  --dp-border: #e0e3dc;
+  --dp-rim: #ffffff;
+  --dp-highlight: #ffffff;
+  --dp-text: #25272c;
+  --dp-muted: #606670;
+  --dp-accent: #315bba;
+  --dp-accent-soft: #e9eef9;
+  --dp-track: #e0e4ed;
+  --dp-fill: #292c32;
+  --dp-fill-hover: #383c43;
+  --dp-on-fill: #ffffff;
+  --dp-success: #187c5b;
+  --dp-success-soft: #e8f5ef;
+  --dp-warning: #8e651e;
+  --dp-warning-soft: #faf1df;
+  --dp-danger: #b33445;
+  --dp-danger-soft: #fcebed;
+  --dp-scrim: rgb(22 26 34 / 38%);
+  --dp-shadow: inset 0 1px 0 #fff, 0 2px 3px rgb(22 26 34 / 4%), 0 14px 24px rgb(22 26 34 / 7%);
+  --dp-control-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(22 26 34 / 7%), 0 3px 6px rgb(22 26 34 / 4%);
+  --dp-inset-shadow: inset 0 1px 2px rgb(22 26 34 / 7%);
+  --dp-radius-panel: 20px;
+  --dp-radius-input: 12px;
+  --dp-radius-pill: 999px;
+  --dp-space-1: 4px;
+  --dp-space-2: 8px;
+  --dp-space-3: 12px;
+  --dp-space-4: 16px;
+  --dp-space-6: 24px;
+  --dp-font: var(--app-font-family, "Sarasa Gothic SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif);
+  --dp-press-duration: 140ms;
+  color-scheme: light;
+}
+
+[data-dian-ui="porcelain"][data-dian-theme="dark"] {
+  --dp-bg: #18191c;
+  --dp-panel: #24262a;
+  --dp-recess: #1c1d20;
+  --dp-hover: #303238;
+  --dp-selected: #34363b;
+  --dp-border: #383b41;
+  --dp-rim: #393c42;
+  --dp-highlight: #484c53;
+  --dp-text: #eef0f4;
+  --dp-muted: #b0b5bf;
+  --dp-accent: #a9bfff;
+  --dp-accent-soft: #293247;
+  --dp-track: #343840;
+  --dp-fill: #e4e7ec;
+  --dp-fill-hover: #f4f5f7;
+  --dp-on-fill: #212328;
+  --dp-success: #75dbb5;
+  --dp-success-soft: #1e3730;
+  --dp-warning: #ebc583;
+  --dp-warning-soft: #393021;
+  --dp-danger: #ffadb8;
+  --dp-danger-soft: #402930;
+  --dp-scrim: rgb(0 0 0 / 56%);
+  --dp-shadow: inset 0 1px 0 #484c53, 0 2px 3px rgb(0 0 0 / 12%), 0 14px 24px rgb(0 0 0 / 24%);
+  --dp-control-shadow: inset 0 1px 0 #484c53, 0 1px 2px rgb(0 0 0 / 20%), 0 3px 6px rgb(0 0 0 / 12%);
+  --dp-inset-shadow: inset 0 1px 2px rgb(0 0 0 / 24%);
+  color-scheme: dark;
+}
+
+/* Host variables are inherited only when following the host, not a local override. */
+[data-dian-ui="porcelain"][data-dian-follow-host="true"] {
+  --dp-bg: var(--app-bg, #eeefed);
+  --dp-panel: var(--app-surface, #fdfefc);
+  --dp-text: var(--app-text, #25272c);
+  --dp-muted: var(--app-text-secondary, #606670);
+  --dp-border: var(--app-border, #e0e3dc);
+  --dp-accent: var(--app-accent, #315bba);
+}
+[data-dian-ui="porcelain"][data-dian-follow-host="true"][data-dian-theme="dark"] {
+  --dp-bg: var(--app-bg, #18191c);
+  --dp-panel: var(--app-surface, #24262a);
+  --dp-text: var(--app-text, #eef0f4);
+  --dp-muted: var(--app-text-secondary, #b0b5bf);
+  --dp-border: var(--app-border, #383b41);
+  --dp-accent: var(--app-accent, #a9bfff);
+}

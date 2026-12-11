@@ -1,9 +1,9 @@
 {
-  "version": "5.1.11",
-  "updated_at": "2026-12-03T23:16:17+08:00",
+  "version": "5.1.23",
+  "updated_at": "2026-12-12T03:54:54+08:00",
   "entries_sha256": {
-    "index.html": "f39280e18db674acfb6c8363b0ed0f3c5e7ecaf8e437dcc2652432d35a91d1bb",
-    "portal/index.html": "6695d7f439cd64c74224c182671a10395b4c8479a7c93c47747ebdacf5037026",
-    "media/index.html": "986936bcdbf5652b34d908ccc7d9488329640b307c2df667d81cb324912f84a3"
+    "index.html": "75b500916a0fe9ab7e4a0c37c00062d932365c5ce313cc74b98cc46dffff0e12",
+    "portal/index.html": "276c5fa318e5dcc71846946e0c9bc6e2ae7bf0a48e83c18860121847974dcef7",
+    "media/index.html": "235b49938eee701993bcdbcc4dc28ae75fb7494078eda6d07c23a4a3cd1c5d69"
   }
 }
