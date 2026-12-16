@@ -4,6 +4,8 @@
 
 材质参考 [Glisse](https://glisse.kelvinzhang.ca/)，布局参考 [Apple 社区分析](https://github.com/VoltAgent/awesome-design-md/blob/2f5d1079d7401716c2fc6f49a7fa4e0974c28e61/design-md/apple/DESIGN.md)，并按宿主后台的信息密度调整。这里提供的是独立编写的公开 CSS 示例，不包含宿主组件实现；不是 Glisse React 组件，也不实现折射。Vue、原生 JavaScript 和 HTML 项目可直接采用，已有 React Glisse 项目则使用该库公开的属性和主题变量映射配色，避免改写库的内部样式。
 
+本页的函数、路径和 `dp-*` 类继续保留。需要控制台交互组件、折射和动效时，另行加载[液态玻璃 v1](ui-liquid-glass.md)。两者按需独立接入，建议使用相邻容器。
+
 ## 可选的宿主公共入口
 
 推荐愿意采用本风格的插件调用宿主的 **Porcelain v1**，公共配色与组件规则只由宿主维护，插件保留自身布局、业务组件和必要的局部覆盖。入口不自动加载、不改变未接入插件，也不是安装、权限或商店准入条件。

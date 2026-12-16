@@ -1,4 +1,4 @@
 interface:
   display_name: "DIAN115 插件开发与审查 · dian-plugin"
-  short_description: "开发调试 DIAN115 插件、编译交付与恶意代码审查"
+  short_description: "开发 DIAN115 插件，接入液态玻璃或瓷配色，调试、交付与审查"
   default_prompt: "使用 $dian-plugin 开发或审查 DIAN115 插件。"

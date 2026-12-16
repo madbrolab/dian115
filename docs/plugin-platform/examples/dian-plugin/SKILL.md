@@ -1,6 +1,6 @@
 ---
 name: dian-plugin
-description: 开发、修改、排错和审查 DIAN115 v3 第三方插件（.dian115p）。用于宿主 API、消息与常驻任务、本机源码调试、编译 MCP 和正式交付，以及安装前恶意代码审查。随主程序编译的内置功能不属于此流程。
+description: 开发、修改、排错和审查 DIAN115 v3 第三方插件（.dian115p）。用于宿主 API、液态玻璃与瓷配色页面、消息与常驻任务、本机源码调试、编译 MCP 和正式交付，以及安装前恶意代码审查。随主程序编译的内置功能不属于此流程。
 ---
 
 # DIAN115 插件开发与审查
@@ -25,6 +25,7 @@ description: 开发、修改、排错和审查 DIAN115 v3 第三方插件（.dia
    | `bot` | TG 和企业微信的命令、关键字、回复 |
    | `daemon` | 开机常驻、WebSocket 长连接 |
    | `webhook` | 接收外部回调 |
+   | `glass` | 只需页面，按需加载液态玻璃，提供 ESM 和完整 HTML 两种入口 |
    | `lab` | 全功能测试台，只用来试接口 |
 
    用户已有项目时直接改，不要用模板覆盖。
@@ -48,11 +49,11 @@ description: 开发、修改、排错和审查 DIAN115 v3 第三方插件（.dia
 
 ## 前端样式建议（可选）
 
-开发或重设计插件页面时，建议采用宿主的瓷白／石墨灰 Glisse 风格，先读 [推荐前端样式](assets/public-kit/reference/ui-porcelain.md)。优先使用宿主公共入口；公开的配色、组件规则、主题辅助和类型声明同时保留在 `assets/public-kit/examples/ui-porcelain/`，可供查阅或自行维护兼容样式。
-
-这是建议，不是要求。用户选择其他风格时尊重其选择；不把样式作为安装、更新、权限、商店或开发检查的准入条件，不自动重设计无关页面。Vue / 原生 JavaScript 保留现有技术栈，Glisse 仅作视觉参考，不为采用样式引入 React；已有 React Glisse 页面使用该库的公开属性和主题变量。样式限定在插件根节点，跟随宿主主题并清理订阅，不复制宿主源码或覆盖宿主导航。保留各插件的业务功能与内容布局。
-
-愿意使用公共样式的插件，优先调用宿主 `ctx.ui?.styles?.porcelain?.v1` 的版本化入口，用 `createStyles()` 与 `bindPorcelainTheme()` 接入，只保留自己的布局和局部适配。旧页面桥可解析同源 `/plugin-ui/porcelain/v1/index.js`，但仍须确认宿主提供 v1；缺失时提示更新宿主或由开发者自行提供兼容样式。保留 v1 兼容性，不将私有宿主组件直接打进插件。独立风格仍完全允许，不以此要求用户改造其他插件。
+- 尊重插件已有布局、技术栈和用户的风格选择。无需引入 React，不自动改造旧页面。样式选择不影响清单版本、权限、安装、更新或商店资格。
+- 只需静态配色和组件 CSS 时用 [Porcelain v1](assets/public-kit/reference/ui-porcelain.md)。保留 `ctx.ui?.styles?.porcelain?.v1`、`createStyles()`、`bindPorcelainTheme()` 和原有类名。旧页面桥可解析同源 `/plugin-ui/porcelain/v1/index.js`，须处理资源缺失。
+- 需要主控制台的交互组件、公共样式或动效时，先读[液态玻璃 v1](assets/public-kit/reference/ui-liquid-glass.md)、[接口类型](assets/public-kit/examples/sdk/liquid-glass.d.ts)和[片单示例](assets/public-kit/examples/ui-liquid-glass/README.md)。在 ESM 的 ctx 或 HTML 的 window.DIAN115Plugin 检查 `ctx.ui?.styles?.liquidGlass?.v1`，在当前文档内 `await import(url)`。缺失或失败时沿用原有页面或提供提示与返回。禁止猜测或缓存构建地址、导入宿主内部代码。
+- 在独立容器 `await glass.mount(root, ctx)`，用 `ui.render(h => …)` 创建控件和弹窗。自有框架可传 `{ components: false }` 并调用 `ui.animate()`。两种风格共存时分开根节点，限定 CSS 作用域。尊重宿主主题和减少动效偏好，禁用动画也要能完成操作。
+- 卸载时调用 `ui.dispose()` 并清理自建订阅。验证旧宿主回退、明暗模式、关闭动效、窄屏、弹窗、反复进出页面和其他插件不受影响。
 
 ## 必须遵守
 

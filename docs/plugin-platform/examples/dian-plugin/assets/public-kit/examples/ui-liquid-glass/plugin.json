@@ -1,0 +1,20 @@
+{
+  "schema_version": 3,
+  "id": "example.glass-library",
+  "name": "液态玻璃示例",
+  "version": "1.0.0",
+  "author": "DIAN115",
+  "description": "用本地示例数据体验选片、预览、日期滚轮与确认操作。",
+  "declared_usage": {
+    "apis": [],
+    "sites": [],
+    "files": [],
+    "risk": "仅使用宿主提供的液态玻璃页面模块，本地演示数据随关页丢弃。"
+  },
+  "ui": {
+    "entry": "ui/page.js"
+  },
+  "menu": {
+    "title": "液态玻璃示例"
+  }
+}

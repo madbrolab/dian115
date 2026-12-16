@@ -4,7 +4,7 @@
 - `node audit.mjs <目录或.dian115p> [--json]`：只读的恶意代码扫描，见[安全审查](../guides/security-audit.md)。
 - `node market-check.mjs <index.json>`：检查市场索引的必填字段。
 - `node pack.mjs <插件源码目录> <目录外的插件.dian115p>`：无需安装依赖，生成可读源码插件包。
-- `node --test docs/plugin-platform/conformance/*.test.mjs`：SDK 路径隔离与示例恢复语义测试。
+- `node --test docs/plugin-platform/conformance/*.test.mjs`：检查 SDK 路径隔离、示例恢复、瓷配色、液态玻璃组件目录和旧宿主回退。
 - `node annotate-openapi.mjs` / `--check`：把[字段词汇表](api-glossary.json)与[常用接口示例](api-cookbook.json)写入 OpenAPI；示例先按契约校验，不符合即失败。
 - `node generate-reference.mjs` / `--check`：由 OpenAPI 生成接口速查与逐接口参考（参数、字段、调用写法、示例）。
 - `node generate-sdk-types.mjs` / `--check`：生成 SDK 的 `host-api.d.ts`，`ctx.api` 按路径推断请求体与响应类型。

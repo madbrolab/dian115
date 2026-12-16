@@ -24,6 +24,7 @@
 - [插件包格式](guides/package-format.md) · [加密交付、编译 MCP 与正式发布](guides/encrypted-delivery.md) · [市场规范](guides/market.md)
 
 - [推荐前端样式（可选）](reference/ui-porcelain.md)：宿主瓷白／石墨灰配色文件、公共组件样式与按需接入；也可自由选择其他风格。
+- [液态玻璃 v1](reference/ui-liquid-glass.md) 支持按需加载控制台组件、公共样式和动效。可参考[片单示例](examples/ui-liquid-glass/README.md)和 [SDK 声明](examples/sdk/liquid-glass.d.ts)。
 
 ## 安装与权限
 

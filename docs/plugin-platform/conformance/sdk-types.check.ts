@@ -41,3 +41,24 @@ export async function run(ctx: BackgroundContext) {
   assert<Equal<typeof any, unknown>>()
   return first
 }
+
+import type { LiquidGlassV1 } from '../examples/sdk/liquid-glass.js'
+export async function optionalGlassPage(ctx: PluginContext, root: HTMLElement) {
+  const url: string | undefined = ctx.ui?.styles?.liquidGlass?.v1
+  if (!url) return
+  const glass: LiquidGlassV1 = await import(url)
+  const session = await glass.mount(root, ctx, { components: false })
+  session.animate(root, 'reveal')()
+  // @ts-expect-error this session has no component renderer
+  if (false) session.render(() => null)
+  session.dispose()
+  const ui = await glass.mount(root, ctx)
+  const stop = ctx.ui?.motion?.subscribe(mode => ui.setMotion(mode))
+  ui.render(h => h('AppSurface', null, [h('Search'), h('ActionButton', { onClick: () => ui.toast('成功') }, '保存')]))
+  const result: boolean = await ui.confirm('保存？')
+  if (result) ui.notify('保存', '已完成', 'success')
+  // @ts-expect-error unknown motion names are rejected
+  if (false) ui.animate(root, 'custom-motion')
+  stop?.()
+  ui.dispose()
+}

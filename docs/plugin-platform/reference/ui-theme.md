@@ -15,6 +15,8 @@
 
 推荐使用与宿主一致的瓷白／石墨灰配色、胶囊控件和公共组件样式，见 [推荐前端样式](ui-porcelain.md)。提供宿主按需加载的版本化公共入口 `ctx.ui.styles.porcelain.v1`，以及配色文件、组件 CSS 和主题绑定示例。愿意采用本风格的插件可只保留自身布局，减少重复代码。此建议不强制：开发者可以保留自己的布局、配色和组件库，不影响安装、更新、权限或商店资格。
 
+需要控制台的组件、透镜、浮层及动效时，按需接入[液态玻璃 v1](ui-liquid-glass.md)。ESM 和完整 HTML 均可通过 `ctx.ui?.styles?.liquidGlass?.v1` 检测支持。旧插件不会被自动改造。独立的 `ctx.ui?.motion` 可订阅宿主动效等级。详见[双入口示例](../examples/ui-liquid-glass/README.md)。
+
 ## iPhone PWA 页面适配契约
 
 本节适用于所有提供 `ui.entry` 的第三方插件，包括 ESM 模块和完整 HTML。插件可以自定视觉风格，手机页面须满足以下交互要求。

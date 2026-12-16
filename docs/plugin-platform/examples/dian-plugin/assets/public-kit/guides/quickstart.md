@@ -2,6 +2,8 @@
 
 10 分钟做出第一个插件：一个带页面和后台任务的“115 状态”插件。需要 Node.js 18 以上，只用于检查和打包，插件本身不依赖 Node。
 
+如果只需要页面，可以从[我的片单](../examples/ui-liquid-glass/README.md)开始。它演示如何让 ESM 和 HTML 共用[液态玻璃组件与动效](../reference/ui-liquid-glass.md)。也可以只用[瓷配色](../reference/ui-porcelain.md)或保留自己的样式。
+
 ## 1. 建目录
 
 ```text

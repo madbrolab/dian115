@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>液态玻璃示例</title>
+</head>
+<body>
+  <main id="app"></main>
+  <script type="module">
+    import { mount } from './page.js'
+    const ctx = window.DIAN115Plugin
+    const stop = await mount(document.getElementById('app'), ctx)
+    if (ctx.signal?.aborted) stop?.()
+    else ctx.signal?.addEventListener('abort', () => stop?.(), { once: true })
+  </script>
+</body>
+</html>

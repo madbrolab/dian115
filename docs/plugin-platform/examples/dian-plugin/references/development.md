@@ -23,6 +23,8 @@
 
 ## 页面
 
+按需求选用[瓷配色](../assets/public-kit/reference/ui-porcelain.md)、[液态玻璃](../assets/public-kit/reference/ui-liquid-glass.md)或插件自己的样式。新增界面优先看[片单示例](../assets/public-kit/examples/ui-liquid-glass/README.md)。检查 `ctx.ui?.styles?.liquidGlass?.v1` 后动态导入，旧宿主缺失或加载失败时保留原界面。仅接入 CSS 和交互动效可传 `{ components: false }`。在 ESM 清理函数或 HTML 页面中止时调用 `ui.dispose()`，核验主题切换、关闭动效、弹层归属和重复挂载。
+
 有页面的插件必须遵守 [iPhone PWA 页面适配契约](../assets/public-kit/reference/ui-theme.md#iphone-pwa-页面适配契约)。按挂载区排版，宿主预留顶部和两侧安全区，底部贴边。验收覆盖主屏幕模式的横竖屏、软键盘、导航和后台恢复。
 
 - `mount(element, ctx)` 返回清理函数，异步请求传 `ctx.signal` 或在清理时取消。
