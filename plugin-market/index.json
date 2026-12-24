@@ -199,7 +199,7 @@
       "name": "有声书整理刮削",
       "version": "1.5.0",
       "author": "癫哥",
-      "description": "部分源码来自@烤地瓜。有声书 PT 搜索下载、监听清洗与结构化归档，支持书库识别、多源刮削、批次撤销、元数据写回和目录改名。",
+      "description": "部分源码来自 @烤地瓜。有声书 PT 搜索下载、监听清洗与结构化归档，支持书库识别、多源刮削、批次撤销、元数据写回和目录改名。",
       "homepage": "https://github.com/madbrolab/dian115-plugin-releases/releases/tag/audiobook-organizer-1.5.0",
       "changelog": "分季、分卷、作者或演播信息冲突时，先核对再写入。支持锁定字段、查缺集和查看修改记录。\n待确认书目可跨批保留，失败的书目可单独重试。手机首屏即可查看书架和开始刮削，支持跨页全选。\n写回前可预览文件变化，封面和简介能分别设置覆盖。本地同盘归档可为音频创建硬链接。\n新增可选的 AI 识别、别名库、追更、私聊查书和异常提醒。\n需 DIAN115 插件 API 3.14 或更高版本。",
       "source_url": "https://github.com/madbrolab/dian115-plugin-releases/releases/download/audiobook-organizer-1.5.0/dian115.audiobook-organizer-1.5.0.dian115p",
