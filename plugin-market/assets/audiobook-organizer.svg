@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9f5a"/>
+      <stop offset=".5" stop-color="#ff5e7e"/>
+      <stop offset="1" stop-color="#8f5bff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".7"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <ellipse cx="40" cy="26" rx="44" ry="20" fill="#fff" opacity=".18"/>
+  <path d="M30 34c0-4 3-7 7-7h22c3 0 5 2 5 5v66c-2-3-5-4-8-4H37c-4 0-7 3-7 7z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+  <path d="M98 34c0-4-3-7-7-7H69c-3 0-5 2-5 5v66c2-3 5-4 8-4h19c4 0 7 3 7 7z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5">
+    <path d="M47 54v18"/>
+    <path d="M81 48v30"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".85">
+    <path d="M40 58v10"/>
+    <path d="M88 55v16"/>
+  </g>
+</svg>
